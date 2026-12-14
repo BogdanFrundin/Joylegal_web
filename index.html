@@ -166,6 +166,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(253,251,248,.94);backdro
 .done a{color:var(--wa);font-weight:700;text-decoration:underline}
 .form button[disabled]{opacity:.7;cursor:wait}
 
+.hint{font-size:13px;color:var(--taupe);min-height:0;margin-top:-4px}
+.hint:empty{display:none}
+.hint.bad{color:#B42318}
+.hint.good{color:#1d7a3d}
+.hint.err{margin-top:0;color:#B42318;font-size:14px}
+.hint.err a{color:#B42318;font-weight:700;text-decoration:underline}
+.field input.inv{border-color:#D92D20;box-shadow:0 0 0 3px rgba(217,45,32,.12)}
 .sent{font-size:14px;background:var(--blush);border-radius:12px;padding:12px 14px}
 .sent a{color:var(--gold-dk);font-weight:700;text-decoration:underline}
 
@@ -379,10 +386,11 @@ footer .logo{color:var(--ivory)}
   <div class="wrap formgrid">
     <div class="rv"><h2 data-i="form_h">Оставить заявку</h2><p class="sub" data-i="reply">Ответим в течение часа</p></div>
     <form class="form rv" id="form">
-      <label class="field"><span data-i="f_name">Имя</span><input name="name" autocomplete="name" required></label>
-      <div class="field"><label for="fp" data-i="f_phone">Телефон</label><div class="phone"><div class="cc" id="cc"><input type="hidden" name="code" id="ccVal" value="+34"><input type="hidden" name="country" id="ccIso" value="es"><button type="button" class="cc-btn" id="ccBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code"><img id="ccFlag" src="img/flags/es.svg" alt="" width="24" height="18"><span id="ccCode">+34</span><svg width="10" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button></div><input id="fp" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div><div class="cc-pop" id="ccPop"><input type="search" class="cc-search" id="ccSearch" autocomplete="off" aria-label="Search"><ul class="cc-list" id="ccList" role="listbox" tabindex="-1"></ul></div></div>
+      <label class="field"><span data-i="f_name">Имя</span><input name="name" id="fname" autocomplete="name" maxlength="60" aria-describedby="nameHint"></label><div class="hint" id="nameHint" aria-live="polite"></div>
+      <div class="field"><label for="fp" data-i="f_phone">Телефон</label><div class="phone"><div class="cc" id="cc"><input type="hidden" name="code" id="ccVal" value="+34"><input type="hidden" name="country" id="ccIso" value="es"><button type="button" class="cc-btn" id="ccBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code"><img id="ccFlag" src="img/flags/es.svg" alt="" width="24" height="18"><span id="ccCode">+34</span><svg width="10" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button></div><input id="fp" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" aria-describedby="phHint" placeholder="612 345 678"></div><div class="cc-pop" id="ccPop"><input type="search" class="cc-search" id="ccSearch" autocomplete="off" aria-label="Search"><ul class="cc-list" id="ccList" role="listbox" tabindex="-1"></ul></div><div class="hint" id="phHint" aria-live="polite"></div></div>
       <label class="field full"><span data-i="f_service">Какая услуга интересует?</span><select name="service" id="svcSel"><option value="ВНЖ Испании" data-i="o_res">ВНЖ Испании</option><option value="Digital Nomad Visa" data-i="o_dn">Digital Nomad Visa</option><option value="Шенгенская виза" data-i="o_sch">Шенгенская виза</option><option value="Визы других стран" data-i="o_oth">Визы других стран</option><option value="Гражданство" data-i="o_cit">Гражданство</option><option value="Паспорта и справки" data-i="o_pas">Паспорта и справки</option><option value="Финансовые решения" data-i="o_fin">Финансовые решения</option><option value="Другое" data-i="o_other">Другое</option></select></label>
-      <button class="btn btn-gold full" type="submit" data-i="f_submit">Отправить заявку в WhatsApp →</button>
+      <button class="btn btn-gold full" type="submit" data-i="f_submit">Оставить заявку</button>
+      <div class="hint err full" id="sendErr" role="alert"></div>
     </form>
   </div>
 </section>
@@ -436,36 +444,36 @@ const WA='380733188052';
 /* Фото клиентов. Отзыв под фото: впишите текст в quote, имя в name. */
 const CLIENTS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(n=>({img:`client-${String(n).padStart(2,'0')}.jpg`,quote:'',name:''}));
 const L={
-ru:{cc_search:'Поиск страны',ok_h:'Заявка отправлена!',ok_p:'Мы свяжемся с вами в течение часа.',ok_wa:'Или напишите нам в WhatsApp',sending:'Отправляем…',name:'Русский',nav_clients:'Клиенты',nav_prices:'Цены',nav_reviews:'Отзывы',cta:'Бесплатная консультация',m_clients:'Наши клиенты',m_form:'Оставить заявку',
+ru:{e_name:'Введите имя',e_phone0:'Введите номер телефона',e_len:'Для {c} нужно {n} цифр — сейчас {k}',e_es:'Номер в Испании начинается с 6, 7, 8 или 9',ok_ph:'Номер введён верно',e_send:'Не удалось отправить заявку. Попробуйте ещё раз через минуту или <a href="{u}" target="_blank" rel="noopener">напишите нам в WhatsApp</a>.',cc_search:'Поиск страны',ok_h:'Заявка отправлена!',ok_p:'Мы свяжемся с вами в течение часа.',ok_wa:'Или напишите нам в WhatsApp',sending:'Отправляем…',name:'Русский',nav_clients:'Клиенты',nav_prices:'Цены',nav_reviews:'Отзывы',cta:'Бесплатная консультация',m_clients:'Наши клиенты',m_form:'Оставить заявку',
  h1:'Ваш путь в <em>Испанию</em> начинается здесь',lead:'<b>250+ клиентов</b> уже в Испании. Оплата — после получения документов.',reply:'Отвечаем в течение часа',
- clients_h:'Они уже получили ВНЖ',chip:'ВНЖ получен',form_h:'Оставить заявку',f_name:'Имя',f_phone:'Телефон',f_service:'Какая услуга интересует?',f_submit:'Отправить заявку в WhatsApp →',
+ clients_h:'Они уже получили ВНЖ',chip:'ВНЖ получен',form_h:'Оставить заявку',f_name:'Имя',f_phone:'Телефон',f_service:'Какая услуга интересует?',f_submit:'Оставить заявку',
  o_res:'ВНЖ Испании',o_dn:'Digital Nomad Visa',o_sch:'Шенгенская виза',o_oth:'Визы других стран',o_cit:'Гражданство',o_pas:'Паспорта и справки',o_fin:'Финансовые решения',o_other:'Другое',
  p_basic:'«Базовый»',p_all:'«Всё включено»',amt1:'от €900',amt2:'от €3 000',b1:'Проверка документов',b2:'Сопровождение подачи',b3:'Запись на отпечатки',a1:'Переводы и госпошлины',a2:'Подача и карточка TIE',a3:'Личный менеджер до результата',
  guar:'Вернём деньги за услуги при отказе · цена зависит от вашей ситуации',s_res:'ВНЖ Испании',s_sch:'Шенген',s_cit:'Гражданство',s_apo:'Апостиль и переводы',
  reviews_h:'Отзывы',foot:'ВНЖ Испании · Визы · Иммиграция',hint:'Можно выбрать язык',wa:'Здравствуйте! Хочу бесплатную консультацию',
  sent:'Заявка готова. Если WhatsApp не открылся, <a href="{u}" target="_blank" rel="noopener">нажмите здесь, чтобы отправить</a>.',
  rv:[['Получила ВНЖ за 18 дней. Команда JOY LEGAL провела через весь процесс без единой ошибки.','Россия · ВНЖ Испании'],['Думал, легализация — годы. С JOY LEGAL меньше месяца.','Узбекистан · Легализация'],['Апостиль, перевод, нотариальное заверение — за три дня. Очень внимательный подход.','Таджикистан · Паспорта и справки'],['Digital Nomad Visa оформили быстро. Отвечают даже в выходные.','Турция · Digital Nomad Visa'],['Вся семья переехала. Взяли на себя всё — от документов до жилья.','Украина · Переезд в Европу'],['Отказывали дважды в других местах. JOY LEGAL одобрили с первого раза.','Россия · Шенгенская виза']]},
-en:{cc_search:'Search country',ok_h:'Request sent!',ok_p:'We will contact you within an hour.',ok_wa:'Or message us on WhatsApp',sending:'Sending…',name:'English',nav_clients:'Clients',nav_prices:'Prices',nav_reviews:'Reviews',cta:'Free consultation',m_clients:'Our clients',m_form:'Leave a request',
+en:{e_name:'Please enter your name',e_phone0:'Please enter your phone number',e_len:'Numbers for {c} have {n} digits — you entered {k}',e_es:'Spanish numbers start with 6, 7, 8 or 9',ok_ph:'Number looks right',e_send:'We couldn’t send your request. Please try again in a minute or <a href="{u}" target="_blank" rel="noopener">message us on WhatsApp</a>.',cc_search:'Search country',ok_h:'Request sent!',ok_p:'We will contact you within an hour.',ok_wa:'Or message us on WhatsApp',sending:'Sending…',name:'English',nav_clients:'Clients',nav_prices:'Prices',nav_reviews:'Reviews',cta:'Free consultation',m_clients:'Our clients',m_form:'Leave a request',
  h1:'Your path to <em>Spain</em> starts here',lead:'<b>250+ clients</b> already in Spain. You pay only after you receive your documents.',reply:'We reply within an hour',
- clients_h:'They already have Spanish residence',chip:'Permit received',form_h:'Leave a request',f_name:'Name',f_phone:'Phone',f_service:'Which service do you need?',f_submit:'Send request via WhatsApp →',
+ clients_h:'They already have Spanish residence',chip:'Permit received',form_h:'Leave a request',f_name:'Name',f_phone:'Phone',f_service:'Which service do you need?',f_submit:'Send request',
  o_res:'Spanish residence permit',o_dn:'Digital Nomad Visa',o_sch:'Schengen visa',o_oth:'Visas to other countries',o_cit:'Citizenship',o_pas:'Passports and certificates',o_fin:'Financial services',o_other:'Other',
  p_basic:'“Basic”',p_all:'“All inclusive”',amt1:'from €900',amt2:'from €3,000',b1:'Document review',b2:'Support with your application',b3:'Fingerprint appointment',a1:'Translations and state fees',a2:'Application and TIE card',a3:'Personal manager until the result',
  guar:'Fee refunded if your application is refused · price depends on your case',s_res:'Spanish residence',s_sch:'Schengen',s_cit:'Citizenship',s_apo:'Apostille and translations',
  reviews_h:'Reviews',foot:'Spanish residence · Visas · Immigration',hint:'Choose your language',wa:"Hello! I'd like a free consultation",
  sent:'Your request is ready. If WhatsApp didn’t open, <a href="{u}" target="_blank" rel="noopener">tap here to send it</a>.',
  rv:[['Got my residence permit in 18 days. The JOY LEGAL team guided me through the whole process without a single mistake.','Russia · Spanish residence'],['I thought legalization would take years. With JOY LEGAL it took less than a month.','Uzbekistan · Legalization'],['Apostille, translation and notarization in three days. A very attentive approach.','Tajikistan · Passports and certificates'],['They handled my Digital Nomad Visa quickly. They reply even at weekends.','Turkey · Digital Nomad Visa'],['My whole family moved. They took care of everything, from documents to housing.','Ukraine · Moving to Europe'],['I was refused twice elsewhere. With JOY LEGAL it was approved the first time.','Russia · Schengen visa']]},
-uz:{cc_search:'Davlatni qidirish',ok_h:'Ariza yuborildi!',ok_p:'Bir soat ichida siz bilan bogʻlanamiz.',ok_wa:'Yoki bizga WhatsApp orqali yozing',sending:'Yuborilmoqda…',name:'Oʻzbekcha',nav_clients:'Mijozlar',nav_prices:'Narxlar',nav_reviews:'Fikrlar',cta:'Bepul konsultatsiya',m_clients:'Mijozlarimiz',m_form:'Ariza qoldirish',
+uz:{e_name:'Ismingizni kiriting',e_phone0:'Telefon raqamingizni kiriting',e_len:'{c} uchun {n} ta raqam kerak — hozir {k} ta',e_es:'Ispaniya raqami 6, 7, 8 yoki 9 bilan boshlanadi',ok_ph:'Raqam toʻgʻri kiritildi',e_send:'Arizani yuborib boʻlmadi. Bir daqiqadan keyin qayta urinib koʻring yoki <a href="{u}" target="_blank" rel="noopener">bizga WhatsApp orqali yozing</a>.',cc_search:'Davlatni qidirish',ok_h:'Ariza yuborildi!',ok_p:'Bir soat ichida siz bilan bogʻlanamiz.',ok_wa:'Yoki bizga WhatsApp orqali yozing',sending:'Yuborilmoqda…',name:'Oʻzbekcha',nav_clients:'Mijozlar',nav_prices:'Narxlar',nav_reviews:'Fikrlar',cta:'Bepul konsultatsiya',m_clients:'Mijozlarimiz',m_form:'Ariza qoldirish',
  h1:'<em>Ispaniyaga</em> yoʻlingiz shu yerdan boshlanadi',lead:'<b>250+ mijozimiz</b> allaqachon Ispaniyada. Toʻlov — hujjatlarni olganingizdan keyin.',reply:'Bir soat ichida javob beramiz',
- clients_h:'Ular allaqachon yashash ruxsatnomasini olishdi',chip:'Ruxsatnoma olindi',form_h:'Ariza qoldiring',f_name:'Ismingiz',f_phone:'Telefon',f_service:'Qaysi xizmat kerak?',f_submit:'WhatsApp orqali yuborish →',
+ clients_h:'Ular allaqachon yashash ruxsatnomasini olishdi',chip:'Ruxsatnoma olindi',form_h:'Ariza qoldiring',f_name:'Ismingiz',f_phone:'Telefon',f_service:'Qaysi xizmat kerak?',f_submit:'Ariza qoldirish',
  o_res:'Ispaniya yashash ruxsatnomasi',o_dn:'Digital Nomad Visa',o_sch:'Shengen vizasi',o_oth:'Boshqa davlatlar vizalari',o_cit:'Fuqarolik',o_pas:'Pasport va maʼlumotnomalar',o_fin:'Moliyaviy xizmatlar',o_other:'Boshqa',
  p_basic:'«Asosiy»',p_all:'«Hammasi kiritilgan»',amt1:'€900 dan',amt2:'€3 000 dan',b1:'Hujjatlarni tekshirish',b2:'Ariza topshirishda hamrohlik',b3:'Barmoq izlariga navbat olish',a1:'Tarjimalar va davlat boji',a2:'Ariza va TIE kartasi',a3:'Natijagacha shaxsiy menejer',
  guar:'Rad etilsa, xizmat haqini qaytaramiz · narx vaziyatingizga bogʻliq',s_res:'Yashash ruxsatnomasi',s_sch:'Shengen',s_cit:'Fuqarolik',s_apo:'Apostil va tarjimalar',
  reviews_h:'Mijozlar fikri',foot:'Yashash ruxsatnomasi · Vizalar · Immigratsiya',hint:'Tilni tanlashingiz mumkin',wa:'Assalomu alaykum! Bepul konsultatsiya olmoqchiman',
  sent:'Ariza tayyor. Agar WhatsApp ochilmagan boʻlsa, <a href="{u}" target="_blank" rel="noopener">yuborish uchun shu yerni bosing</a>.',
  rv:[['Yashash ruxsatnomasini 18 kunda oldim. JOY LEGAL jamoasi butun jarayonda bitta ham xatosiz yoʻl koʻrsatdi.','Rossiya · Yashash ruxsatnomasi'],['Legallashtirish yillab davom etadi deb oʻylagandim. JOY LEGAL bilan bir oydan kamroq vaqt ketdi.','Oʻzbekiston · Legallashtirish'],['Apostil, tarjima va notarial tasdiqlash — uch kunda. Juda eʼtiborli yondashuv.','Tojikiston · Pasport va maʼlumotnomalar'],['Digital Nomad Visa tez rasmiylashtirildi. Dam olish kunlari ham javob berishadi.','Turkiya · Digital Nomad Visa'],['Butun oilamiz koʻchib oʻtdi. Hujjatlardan tortib uy-joygacha hammasini oʻz zimmalariga olishdi.','Ukraina · Yevropaga koʻchish'],['Boshqa joylarda ikki marta rad etishgan. JOY LEGAL bilan birinchi urinishdayoq maʼqullandi.','Rossiya · Shengen vizasi']]},
-tj:{cc_search:'Ҷустуҷӯи кишвар',ok_h:'Дархост фиристода шуд!',ok_p:'Дар давоми як соат бо шумо тамос мегирем.',ok_wa:'Ё ба мо дар WhatsApp нависед',sending:'Фиристода истодааст…',name:'Тоҷикӣ',nav_clients:'Мизоҷон',nav_prices:'Нархҳо',nav_reviews:'Тақризҳо',cta:'Машварати ройгон',m_clients:'Мизоҷони мо',m_form:'Дархост гузоштан',
+tj:{e_name:'Номи худро ворид кунед',e_phone0:'Рақами телефонро ворид кунед',e_len:'Барои {c} {n} рақам лозим аст — ҳоло {k}',e_es:'Рақами Испания бо 6, 7, 8 ё 9 оғоз мешавад',ok_ph:'Рақам дуруст ворид шуд',e_send:'Дархост фиристода нашуд. Пас аз як дақиқа боз кӯшиш кунед ё <a href="{u}" target="_blank" rel="noopener">ба мо дар WhatsApp нависед</a>.',cc_search:'Ҷустуҷӯи кишвар',ok_h:'Дархост фиристода шуд!',ok_p:'Дар давоми як соат бо шумо тамос мегирем.',ok_wa:'Ё ба мо дар WhatsApp нависед',sending:'Фиристода истодааст…',name:'Тоҷикӣ',nav_clients:'Мизоҷон',nav_prices:'Нархҳо',nav_reviews:'Тақризҳо',cta:'Машварати ройгон',m_clients:'Мизоҷони мо',m_form:'Дархост гузоштан',
  h1:'Роҳи шумо ба <em>Испания</em> аз ин ҷо оғоз мешавад',lead:'<b>250+ мизоҷи мо</b> аллакай дар Испания. Пардохт — пас аз гирифтани ҳуҷҷатҳо.',reply:'Дар давоми як соат ҷавоб медиҳем',
- clients_h:'Онҳо аллакай иҷозати истиқомат гирифтанд',chip:'Иҷозат гирифта шуд',form_h:'Дархост гузоред',f_name:'Ном',f_phone:'Телефон',f_service:'Кадом хизмат лозим аст?',f_submit:'Ба WhatsApp фиристодан →',
+ clients_h:'Онҳо аллакай иҷозати истиқомат гирифтанд',chip:'Иҷозат гирифта шуд',form_h:'Дархост гузоред',f_name:'Ном',f_phone:'Телефон',f_service:'Кадом хизмат лозим аст?',f_submit:'Дархост фиристодан',
  o_res:'Иҷозати истиқомати Испания',o_dn:'Digital Nomad Visa',o_sch:'Раводиди Шенген',o_oth:'Раводиди дигар кишварҳо',o_cit:'Шаҳрвандӣ',o_pas:'Шиноснома ва маълумотномаҳо',o_fin:'Хизматҳои молиявӣ',o_other:'Дигар',
  p_basic:'«Асосӣ»',p_all:'«Ҳама дохил»',amt1:'аз €900',amt2:'аз €3 000',b1:'Санҷиши ҳуҷҷатҳо',b2:'Ҳамроҳӣ ҳангоми супоридани ариза',b3:'Навбат барои изи ангушт',a1:'Тарҷумаҳо ва боҷҳои давлатӣ',a2:'Ариза ва корти TIE',a3:'Менеҷери шахсӣ то натиҷа',
  guar:'Дар сурати рад пули хизматро бармегардонем · нарх аз вазъияти шумо вобаста аст',s_res:'Иҷозати истиқомат',s_sch:'Шенген',s_cit:'Шаҳрвандӣ',s_apo:'Апостил ва тарҷумаҳо',
@@ -551,25 +559,68 @@ const ccByLang={uz:['uz','+998'],tj:['tj','+992']};
 const _apply=applyLang;applyLang=function(k){_apply(k);if(!ccPicked){const d=ccByLang[k]||['es','+34'];ccSet(d[0],d[1],false)}};
 applyLang(lang);
 
-/* lead form: send to Telegram bot via /api/lead; if that is not available, fall back to WhatsApp */
+/* phone rules: national number length (without country code) + example */
+const PH={es:[[9],'612 345 678'],uz:[[9],'90 123 45 67'],tj:[[9],'93 123 4567'],ru:[[10],'912 345 67 89'],ua:[[9],'67 123 4567'],pl:[[9],'512 345 678'],kz:[[10],'701 234 5678'],kg:[[9],'700 123 456'],tr:[[10],'532 123 4567'],ge:[[9],'555 12 34 56'],am:[[8],'77 123456'],az:[[9],'50 123 45 67'],by:[[9],'29 123 45 67'],md:[[8],'621 12 345'],tm:[[8],'65 123456'],de:[[10,11],'1512 3456789'],pt:[[9],'912 345 678'],it:[[9,10],'312 345 6789'],fr:[[9],'6 12 34 56 78'],gb:[[10],'7400 123456'],cz:[[9],'601 123 456'],lv:[[8],'21 234 567'],lt:[[8],'612 34567'],ae:[[9],'50 123 4567'],il:[[9],'50 234 5678'],us:[[10],'201 555 0123']};
+const TRUNK0=['ua','tr','gb','de','fr','il','ae','az','ge','am','kg','tj','by','md','tm'];
+const fp=$('fp'),phHint=$('phHint'),fname=$('fname'),nameHint=$('nameHint'),sendErr=$('sendErr');
+let touchedPh=false,touchedName=false;
+function nationalDigits(){
+  const iso=$('ccIso').value,code=$('ccVal').value.replace('+',''),r=PH[iso]||[[7,8,9,10,11,12]];
+  let d=fp.value.replace(/\D/g,'');const max=Math.max(...r[0]);
+  if(d.length>max&&d.startsWith(code))d=d.slice(code.length);               // pasted with country code
+  if(d.length>max&&d.startsWith('00'+code))d=d.slice(code.length+2);
+  if(d.length===max+1&&d[0]==='0'&&TRUNK0.includes(iso))d=d.slice(1);        // local leading 0
+  if(d.length===11&&(iso==='ru'||iso==='kz')&&d[0]==='8')d=d.slice(1);       // 8 912...
+  return d;
+}
+function checkPhone(show){
+  const iso=$('ccIso').value,r=PH[iso],d=nationalDigits(),code=$('ccVal').value,t=L[lang];
+  let msg='',ok=true;
+  if(!d.length){ok=false;msg=t.e_phone0}
+  else if(r&&!r[0].includes(d.length)){ok=false;msg=t.e_len.replace('{c}',code).replace('{n}',r[0].join('–')).replace('{k}',d.length)}
+  else if(iso==='es'&&!/^[6-9]/.test(d)){ok=false;msg=t.e_es}
+  else if(!r&&(d.length<7||d.length>12)){ok=false;msg=t.e_phone0}
+  if(show||touchedPh){phHint.textContent=ok?'✓ '+t.ok_ph:msg;phHint.className='hint '+(ok?'good':'bad');fp.classList.toggle('inv',!ok)}
+  return ok?d:null;
+}
+function checkName(show){
+  const v=fname.value.trim(),ok=v.length>=2&&/\p{L}/u.test(v)&&!/\d/.test(v);
+  if(show||touchedName){nameHint.textContent=ok?'':L[lang].e_name;nameHint.className='hint bad';fname.classList.toggle('inv',!ok)}
+  return ok?v.replace(/\s+/g,' '):null;
+}
+/* only digits and spaces can be typed into the phone field */
+fp.addEventListener('input',()=>{const c=fp.value.replace(/[^\d ]/g,'').replace(/\s{2,}/g,' ');if(c!==fp.value)fp.value=c;sendErr.textContent='';checkPhone(false)});
+fp.addEventListener('blur',()=>{if(fp.value.trim()){touchedPh=true;checkPhone(true)}});
+fname.addEventListener('input',()=>{sendErr.textContent='';checkName(false)});
+fname.addEventListener('blur',()=>{if(fname.value.trim()){touchedName=true;checkName(true)}});
+function phMeta(){const r=PH[$('ccIso').value];fp.placeholder=r?r[1]:'';fp.maxLength=r?Math.max(...r[0])+8:18;if(fp.value)checkPhone(false)}
+const _ccSet=ccSet;ccSet=function(iso,code,user){_ccSet(iso,code,user);phMeta()};
+const _apply2=applyLang;applyLang=function(k){_apply2(k);phMeta();if(touchedPh)checkPhone(true);if(touchedName)checkName(true)};
+phMeta();
+
+/* lead form → /api/lead → Telegram. Nothing is sent until name and phone are valid. */
 $('form').addEventListener('submit',async e=>{
-  e.preventDefault();const form=e.target,f=new FormData(form),btn=form.querySelector('button[type=submit]');
+  e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]');
+  touchedName=touchedPh=true;const name=checkName(true),digits=checkPhone(true);
+  if(!name){fname.focus();return}
+  if(!digits){fp.focus();return}
   const svc=L.ru[$('svcSel').selectedOptions[0].dataset.i];
-  const lead={name:String(f.get('name')||'').trim(),phone:`${f.get('code')} ${String(f.get('phone')||'').trim()}`,country:f.get('country'),service:svc,lang:CODES[lang]};
-  const label=btn.innerHTML;btn.disabled=true;btn.textContent=L[lang].sending;
+  const lead={name,phone:`${$('ccVal').value} ${digits}`,country:$('ccIso').value,service:svc,lang:CODES[lang]};
+  const label=btn.innerHTML;btn.disabled=true;btn.textContent=L[lang].sending;sendErr.textContent='';
   let sentOk=false;
-  try{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),8000);const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:ac.signal});clearTimeout(t);sentOk=r.ok}catch(_){sentOk=false}
+  try{
+    const ac=new AbortController();const t=setTimeout(()=>ac.abort(),10000);
+    const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:ac.signal});
+    clearTimeout(t);sentOk=r.ok;
+  }catch(_){sentOk=false}
   btn.disabled=false;btn.innerHTML=label;
-  const msg=`${L[lang].wa}\n— Заявка с сайта JOY LEGAL —\nИмя: ${lead.name}\nТелефон: ${lead.phone}\nУслуга: ${svc}\nЯзык: ${lead.lang}`;
-  const url=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   if(sentOk){
     const d=document.createElement('div');d.className='done full';d.setAttribute('role','status');
-    d.innerHTML=`<div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#1d7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>${L[lang].ok_h}</b><p>${L[lang].ok_p}</p><a href="https://wa.me/${WA}" target="_blank" rel="noopener">${L[lang].ok_wa}</a>`;
+    d.innerHTML=`<div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#1d7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>${L[lang].ok_h}</b><p>${L[lang].ok_p}</p>`;
     form.replaceChildren(d);return;
   }
-  try{window.open(url,'_blank','noopener')}catch(_){}
-  let ok=form.querySelector('.sent');if(!ok){ok=document.createElement('div');ok.className='sent full';ok.setAttribute('role','status');form.appendChild(ok)}
-  ok.innerHTML=L[lang].sent.replace('{u}',url);
+  const msg=`${L[lang].wa}\nИмя: ${name}\nТелефон: ${lead.phone}\nУслуга: ${svc}`;
+  sendErr.innerHTML=L[lang].e_send.replace('{u}',`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`);
 });
 
 const drawer=$('drawer'),burger=$('burger');
