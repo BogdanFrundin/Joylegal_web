@@ -7,6 +7,21 @@
 <title>JOY LEGAL — легализация в Испании</title>
 <meta name="description" content="ВНЖ, визы и гражданство Испании. Сначала документы, оплата потом.">
 <link rel="icon" href="img/logo.png">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1477610987902686');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1477610987902686&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
@@ -598,6 +613,8 @@ const _ccSet=ccSet;ccSet=function(iso,code,user){_ccSet(iso,code,user);phMeta()}
 const _apply2=applyLang;applyLang=function(k){_apply2(k);phMeta();if(touchedPh)checkPhone(true);if(touchedName)checkName(true)};
 phMeta();
 
+/* Meta Pixel: count clicks on messenger buttons as Contact */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"],a[href*="t.me"]');if(a)try{window.fbq&&fbq('track','Contact',{content_name:a.href.includes('wa.me')?'WhatsApp':'Telegram'})}catch(_){}});
 /* lead form → /api/lead → Telegram. Nothing is sent until name and phone are valid. */
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]');
@@ -617,6 +634,7 @@ $('form').addEventListener('submit',async e=>{
   if(sentOk){
     const d=document.createElement('div');d.className='done full';d.setAttribute('role','status');
     d.innerHTML=`<div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#1d7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>${L[lang].ok_h}</b><p>${L[lang].ok_p}</p>`;
+    try{window.fbq&&fbq('track','Lead',{content_name:svc})}catch(_){}
     form.replaceChildren(d);return;
   }
   const msg=`${L[lang].wa}\nИмя: ${name}\nТелефон: ${lead.phone}\nУслуга: ${svc}`;
