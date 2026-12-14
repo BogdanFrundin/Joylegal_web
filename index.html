@@ -262,6 +262,58 @@ footer .logo{color:var(--ivory)}
 .bigflag{display:none}
 .hero-l,.hero-r{display:contents}
 @media(min-width:1000px){.hero-l{display:grid}.hero-r{display:flex}}
+
+/* ===== laptop / desktop polish (phones untouched) ===== */
+@media(min-width:1000px){
+ :root{--gut:max(32px,calc((100vw - 1160px)/2 + 32px))}
+ .wrap{padding:0 32px}
+ section{padding:80px 0}
+ h2{font-size:44px;margin-bottom:10px}
+ .sub{font-size:16px;margin-bottom:26px}
+ /* hero */
+ .hero{padding:56px 0 64px}
+ .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:center}
+ .hero-l{gap:20px;max-width:540px}
+ .hero h1{font-size:60px;line-height:1.02}
+ .lead{font-size:18px;max-width:480px}
+ .contacts{max-width:480px;gap:12px}
+ .contacts .btn-wa{min-height:58px}
+ .reply{justify-content:flex-start;padding-left:4px}
+ .hero-r{justify-content:center;align-items:flex-end}
+ .bigflag{width:100%;max-width:440px;padding:14px 0 0 18px;margin-right:24px}
+ .bigflag .pole{bottom:-24px}
+ /* rails line up with the content column */
+ .rail{padding:4px var(--gut) 20px;scroll-padding-inline:var(--gut);gap:18px}
+ .railbar{padding:0 32px}
+ .clients{padding-top:24px;padding-bottom:44px}
+ .ph{width:230px}
+ .qcard{width:360px;padding:26px}
+ .qcard blockquote{font-size:22px}
+ /* form: title block + wider form, phone gets room */
+ .formsec{padding:56px 0 64px}
+ .formgrid{display:block;max-width:820px;margin:0 auto;text-align:center}
+ .formgrid>.rv{margin-bottom:22px}
+ .formgrid .form{text-align:left}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px 18px;padding:28px}
+ .form .sub{margin:0}
+ /* prices */
+ .prices{gap:20px}
+ .price{padding:30px}
+ .ptop h3{font-size:28px}
+ .amt{font-size:40px}
+ .price ul{font-size:16px;gap:8px}
+ .guar{margin-top:18px}
+ .svc{margin-top:18px!important}
+ /* footer in one row */
+ footer{padding:36px 0}
+ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+ footer .fc{margin:0}
+ footer p{margin:0!important}
+}
+@media(min-width:1440px){
+ .hero h1{font-size:66px}
+ .bigflag{max-width:480px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
