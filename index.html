@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDFBF8">
+<title>JOY LEGAL — легализация в Испании</title>
+<meta name="description" content="ВНЖ, визы и гражданство Испании. Сначала документы, оплата потом.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+/* Mobile-first landing: base = phone, min-width queries = desktop */
+:root{--ivory:#FDFBF8;--blush:#F5EDE6;--sand:#E8D9CE;--mist:#EEE8E2;--espresso:#1C0F09;--brown:#3D2218;--taupe:#7A5F57;--gold:#B5874A;--gold-dk:#8E6630;--gold-lt:#D4A96A;--red:#AA151B;--yellow:#F1BF00;--wa:#1FAF57;--tg:#229ED9;--r:14px;--r-lg:20px;--shadow:0 8px 24px rgba(28,15,9,.08);--shadow-lg:0 18px 44px rgba(28,15,9,.16);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Inter","Segoe UI",sans-serif;--pad:18px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:hidden}
+body{margin:0;background:var(--ivory);color:var(--brown);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+img{max-width:100%;display:block}figure{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;line-height:1.04;text-wrap:balance}
+h2{font-size:32px;margin-bottom:6px}
+.sub{margin:0 0 18px;color:var(--taupe);font-size:15px}
+.mf{width:20px;height:14px;border-radius:3px;background:linear-gradient(var(--red) 25%,var(--yellow) 25% 75%,var(--red) 75%);flex:none;display:inline-block}
+.stripe{height:5px;background:linear-gradient(var(--red) 25%,var(--yellow) 25% 75%,var(--red) 75%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border-radius:999px;font-weight:600;font-size:16px;border:0;cursor:pointer;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold-lt),var(--gold));background-size:200% 100%;color:var(--espresso);box-shadow:0 8px 20px rgba(181,135,74,.32);animation:shine 4s linear infinite}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 20px rgba(31,175,87,.3)}
+.btn-tg{background:var(--tg);color:#fff}
+.btn-ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff}
+@keyframes shine{to{background-position:-200% 0}}
+section{padding:44px 0}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(253,251,248,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--sand)}
+.nav{display:flex;align-items:center;gap:10px;height:58px}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.1em;white-space:nowrap;margin-right:auto}
+.logo img{width:36px;height:36px;border-radius:9px}
+.menu{display:none}
+.ico{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;cursor:pointer}
+.ico.wa{background:var(--wa)}
+.ico.bg{background:#fff;border:1px solid var(--sand)}
+.nav-cta{display:none}
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(28,15,9,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:min(86vw,340px);background:var(--ivory);padding:18px;display:flex;flex-direction:column;gap:4px;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.open .sheet{transform:none}
+.sheet a.it{display:flex;align-items:center;min-height:54px;border-bottom:1px solid var(--mist);font-size:18px;font-weight:500}
+.sheet .x{align-self:flex-end;font-size:24px}
+.langs{display:flex;gap:6px;margin:14px 0}
+.langs span{flex:1;text-align:center;padding:10px 0;border-radius:10px;border:1px solid var(--sand);font-size:13px;font-weight:700;color:var(--taupe)}
+.langs .on{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
+
+.lang{position:relative;flex:none}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--sand);background:#fff;color:var(--brown);font-size:14px;cursor:pointer}
+.lang-btn b{font-weight:700;letter-spacing:.04em}
+.lang-btn:hover{border-color:var(--gold)}
+.lang-list{position:absolute;right:0;top:calc(100% + 8px);z-index:70;list-style:none;margin:0;padding:6px;min-width:180px;background:#fff;border:1px solid var(--sand);border-radius:14px;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.lang.open .lang-list{opacity:1;transform:none;pointer-events:auto}
+.lang-list button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:15px;cursor:pointer;text-align:left}
+.lang-list button:hover{background:var(--blush)}
+.lang-list button[aria-checked=true]{background:var(--blush);font-weight:700}
+.lang-list small{color:var(--taupe);font-weight:600}
+.langs button{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--sand);background:#fff;font-size:13px;font-weight:700;color:var(--taupe);cursor:pointer}
+.langs button.on{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
+.lang-hint{position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;background:var(--espresso);color:var(--ivory);font-size:12.5px;padding:7px 10px;border-radius:10px;box-shadow:var(--shadow-lg);animation:hint 4.5s ease forwards;pointer-events:none}
+.lang-hint::before{content:"";position:absolute;right:22px;top:-5px;width:10px;height:10px;background:var(--espresso);transform:rotate(45deg)}
+@keyframes hint{0%{opacity:0;transform:translateY(-4px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+:root:lang(tg){--serif:"Noto Serif",Georgia,serif}
+:lang(tg) h1,:lang(tg) h2,:lang(tg) h3{letter-spacing:-.01em}
+:lang(tg) .hero h1{font-size:30px}
+:lang(tg) h2{font-size:28px}
+@media(min-width:1000px){:lang(tg) .hero h1{font-size:52px}:lang(tg) h2{font-size:40px}}
+/* HERO — everything important on screen one */
+.hero{padding:18px 0 26px;background:radial-gradient(80% 40% at 90% 0%,rgba(181,135,74,.14),transparent 70%)}
+.hero-grid{display:grid;gap:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;align-items:start}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:8px}
+.hero h1{font-size:36px}
+.hero h1 em{color:var(--red)}
+.flagbox{position:relative;padding:8px 0 0 9px;height:118px}
+.pole{position:absolute;left:2px;top:4px;bottom:0;width:5px;border-radius:3px;background:linear-gradient(90deg,#2a1810,#6b4a33,#2a1810)}
+.pole::before{content:"";position:absolute;top:-6px;left:-4px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3d79a,var(--gold) 60%,#6b4a12)}
+.flag{transform-origin:left center;animation:wave 6s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(28,15,9,.22))}
+.flag-in{position:relative;overflow:hidden;border-radius:1px 4px 4px 1px}
+.flag-in img{width:100%;height:auto;aspect-ratio:3/2}
+.flag-in::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(255,255,255,.08) 12%,rgba(0,0,0,.1) 28%,rgba(255,255,255,.1) 44%,rgba(0,0,0,.1) 60%,rgba(255,255,255,.08) 76%,rgba(0,0,0,.12) 92%,rgba(0,0,0,.16));background-size:200% 100%;animation:folds 5s linear infinite}
+@keyframes wave{0%,100%{transform:perspective(700px) rotateY(-10deg) skewY(-1.5deg)}50%{transform:perspective(700px) rotateY(-3deg) skewY(1.5deg)}}
+@keyframes folds{to{background-position:-200% 0}}
+.lead{margin:0;color:var(--taupe);font-size:15.5px}
+.lead b{color:var(--brown)}
+.usp{display:flex;align-items:center;gap:10px;background:var(--espresso);color:var(--ivory);border-radius:var(--r);padding:11px 14px;font-size:14px;font-weight:600}
+.usp svg{flex:none}
+.usp span{color:var(--gold-lt)}
+.prices-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pm{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--sand);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow);transition:transform .2s}
+.pm:active{transform:scale(.98)}
+.pm small{font-size:12px;color:var(--taupe);font-weight:600}
+.pm b{font-family:var(--serif);font-size:28px;line-height:1.05;color:var(--gold-dk);white-space:nowrap}
+.pm.dark{background:var(--espresso);border-color:var(--espresso)}
+.pm.dark small{color:rgba(253,251,248,.7)}.pm.dark b{color:var(--gold-lt)}
+.pm i{font-style:normal;font-size:12px;color:var(--gold-dk);font-weight:600}
+.pm.dark i{color:var(--gold-lt)}
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.contacts .btn-wa{grid-column:1/-1;min-height:56px;font-size:17px}
+.contacts .btn{min-height:50px}
+.reply{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--taupe)}
+.live{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 0 rgba(31,175,87,.6);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(31,175,87,0)}100%{box-shadow:0 0 0 0 rgba(31,175,87,0)}}
+
+/* rails */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:2px var(--pad) 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:none}
+.railbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--pad);max-width:1160px;margin:0 auto}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:999px;background:var(--sand);transition:width .3s,background .3s}
+.dots i.on{width:22px;background:var(--gold)}
+.arrows{display:none;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--sand);background:#fff;cursor:pointer}
+
+/* clients */
+.clients{padding-top:8px;background:linear-gradient(var(--ivory),var(--blush))}
+.ph{width:62vw;max-width:250px;border-radius:var(--r-lg);overflow:hidden;background:#fff;border:1px solid var(--sand);box-shadow:var(--shadow)}
+.ph .pi{aspect-ratio:3/4;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .chip{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.95);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}
+.ph figcaption{padding:10px 12px 12px;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.ph .st{color:var(--gold);letter-spacing:.14em;font-size:12px}
+.ph q{font-family:var(--serif);font-size:17px;line-height:1.25;quotes:"«" "»"}
+.ph span{color:var(--taupe)}
+
+/* form */
+.formsec{background:var(--blush)}
+.form{background:#fff;border:1px solid var(--sand);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:12px;scroll-margin-top:70px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.field input,.field select{height:52px;padding:0 14px;border:1px solid var(--sand);border-radius:12px;background:var(--ivory);font-size:16px;width:100%;-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233D2218' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px}
+.field input:focus,.field select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(181,135,74,.18)}
+.phone{display:flex;gap:8px}.phone input{flex:1}
+.cc{position:relative;flex:none}
+.cc-btn{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;border:1px solid var(--sand);border-radius:12px;background:var(--ivory);font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cc-btn img,.cc-list img{width:24px;height:18px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:none}
+.cc-btn:focus-visible,.cc.open .cc-btn{border-color:var(--gold);box-shadow:0 0 0 3px rgba(181,135,74,.18);outline:none}
+.cc-pop{display:none;margin-top:8px;background:#fff;border:1px solid var(--sand);border-radius:14px;box-shadow:var(--shadow);padding:8px;animation:ccin .2s both}
+.cc-pop.open{display:block}
+@keyframes ccin{from{opacity:0;transform:translateY(-6px)}}
+.cc-search{width:100%;height:44px;padding:0 12px;border:1px solid var(--sand);border-radius:10px;background:var(--ivory);font-size:16px;margin-bottom:6px}
+.cc-search:focus{outline:none;border-color:var(--gold)}
+.cc-list{list-style:none;margin:0;padding:0;max-height:264px;overflow-y:auto;overscroll-behavior:contain}
+.cc-list li{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;cursor:pointer;font-size:15px}
+.cc-list li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-list li b{color:var(--taupe);font-weight:600;font-variant-numeric:tabular-nums}
+.cc-list li:hover,.cc-list li.act{background:var(--blush)}
+.cc-list li[aria-selected=true]{font-weight:700}
+.cc-list .sep{min-height:0;height:1px;padding:0;margin:6px 4px;background:var(--mist);cursor:default}
+.done{display:flex;flex-direction:column;gap:8px;text-align:center;padding:10px 0}
+.done .ok{width:56px;height:56px;border-radius:50%;background:#e8f6ec;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;animation:popok .5s both}
+@keyframes popok{from{transform:scale(.4);opacity:0}}
+.done b{font-family:var(--serif);font-size:28px}
+.done p{margin:0;color:var(--taupe)}
+.done a{color:var(--wa);font-weight:700;text-decoration:underline}
+.form button[disabled]{opacity:.7;cursor:wait}
+
+.sent{font-size:14px;background:var(--blush);border-radius:12px;padding:12px 14px}
+.sent a{color:var(--gold-dk);font-weight:700;text-decoration:underline}
+
+/* services + prices */
+.price{border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:70px}
+.price.dark{background:var(--espresso);color:var(--ivory)}.price.dark h3{color:var(--ivory)}
+.price.light{background:#fff;border:1px solid var(--sand)}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ptop h3{font-size:25px}
+.amt{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--gold-lt);white-space:nowrap;line-height:1}
+.price.light .amt{color:var(--gold-dk)}
+.price ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.price li{display:flex;gap:9px}.price li::before{content:"✓";color:var(--gold)}
+.ex{font-size:13px;opacity:.85;border-top:1px solid rgba(181,135,74,.3);padding-top:10px}
+.prices{display:grid;gap:12px}
+.guar{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-size:14px;color:var(--taupe)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.chips::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid var(--sand);background:#fff;font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap;transition:all .25s}
+.tab.on{background:var(--brown);border-color:var(--brown);color:var(--ivory)}
+.svc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{padding:9px 13px;border-radius:999px;background:#fff;border:1px solid var(--sand);font-size:14.5px;animation:pop .4s both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.warn{margin-top:10px;background:#FBF1DF;border:1px solid #EBD3A6;border-radius:12px;padding:12px 14px;color:#5a3d12;font-size:14px}
+
+/* reviews */
+.qcard{width:84vw;max-width:400px;background:#fff;border:1px solid var(--sand);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.stars{color:var(--gold);letter-spacing:.2em;font-size:14px}
+.qcard blockquote{margin:0;font-family:var(--serif);font-size:21px;line-height:1.25;flex:1}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--brown);color:var(--ivory);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.who small{display:block;color:var(--taupe);font-size:12.5px}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--sand);border-radius:var(--r);padding:14px;counter-increment:s}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);color:var(--gold-dk);font-weight:700;font-size:14px;margin-bottom:8px}
+.steps b{display:block}.steps span{font-size:14px;color:var(--taupe)}
+
+footer{background:var(--espresso);color:rgba(253,251,248,.72);padding:30px 0 22px;font-size:14px}
+footer .logo{color:var(--ivory)}
+.fc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.fc a{min-height:40px;display:inline-flex;align-items:center;color:var(--ivory)}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(253,251,248,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--sand);transform:translateY(110%);transition:transform .35s}
+.bar.show{transform:none}
+.bar .btn{flex:1;min-height:52px;font-size:15px;padding:0 12px}
+.bar .ico{width:52px;height:52px;border-radius:50%}
+.bar .ico.tg{background:var(--tg)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.seen{opacity:1;transform:none}
+.h-in>*{animation:rise .7s both}
+.h-in>*:nth-child(2){animation-delay:.08s}.h-in>*:nth-child(3){animation-delay:.16s}.h-in>*:nth-child(4){animation-delay:.24s}.h-in>*:nth-child(5){animation-delay:.32s}.h-in>*:nth-child(6){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+/* ---------- larger phones / tablets ---------- */
+@media(min-width:400px){.hero h1{font-size:36px}.top{grid-template-columns:minmax(0,1fr) 150px}.flagbox{height:130px}}
+@media(min-width:640px){
+ :root{--pad:28px}
+ h2{font-size:40px}
+ .hero h1{font-size:50px}
+ .top{grid-template-columns:minmax(0,1fr) 240px}.flagbox{height:200px;padding:12px 0 0 14px}.pole{width:7px}
+ .prices{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ph{width:240px}
+}
+/* ---------- desktop ---------- */
+@media(min-width:1000px){
+ body{padding-bottom:0}
+ section{padding:72px 0}
+ .menu{display:flex;gap:24px;font-weight:500;font-size:15px;margin-right:16px}
+ .menu a:hover{color:var(--gold-dk)}
+ .nav{height:70px}
+ .nav .ico.bg{display:none}
+ .nav-cta{display:inline-flex;min-height:46px}
+ .hero{padding:40px 0 56px}
+ .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:56px;align-items:center}
+ .hero-l{display:grid;gap:16px}
+ .top{grid-template-columns:1fr}
+ .flagbox{display:none}
+ .hero h1{font-size:62px}
+ .lead{font-size:18px}
+ .hero-r{display:flex;flex-direction:column;gap:18px}
+ .bigflag{display:block!important;position:relative;padding:14px 0 0 16px}
+ .bigflag .pole{width:8px;bottom:-30px}
+ .arrows{display:flex}
+ .ph{width:250px}.qcard{width:380px}
+ .formgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+ .form{display:grid;grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}
+ .bar{display:none}
+}
+.bigflag{display:none}
+.hero-l,.hero-r{display:contents}
+@media(min-width:1000px){.hero-l{display:grid}.hero-r{display:flex}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><img src="img/logo.png" alt="">JOY LEGAL</a>
+    <nav class="menu" aria-label="Menu"><a href="#clients" data-i="nav_clients">Клиенты</a><a href="#prices" data-i="nav_prices">Цены</a><a href="#reviews" data-i="nav_reviews">Отзывы</a></nav>
+    <a class="btn btn-gold nav-cta" href="#form" data-i="cta">Бесплатная консультация</a>
+    <div class="lang" id="lang"><button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Язык / Language"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><b id="langCur">RU</b><svg width="10" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button><ul class="lang-list" id="langList" role="menu"></ul></div>
+        <button class="ico bg" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#3D2218" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-label="Меню">
+    <button class="ico bg x" id="close" aria-label="Закрыть меню">×</button>
+    <a class="it" href="#clients" data-i="m_clients">Наши клиенты</a>
+    <a class="it" href="#prices" data-i="nav_prices">Цены</a>
+    <a class="it" href="#reviews" data-i="nav_reviews">Отзывы</a>
+    <a class="it" href="#form" data-i="m_form">Оставить заявку</a>
+    <div class="langs" id="langs2" aria-label="Язык / Language"></div>
+    <a class="btn btn-wa" href="https://wa.me/380733188052" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-tg" href="https://t.me/Joy_Legal" target="_blank" rel="noopener" style="margin-top:8px">Telegram</a>
+  </div>
+</div>
+
+<main>
+<!-- 1. FIRST SCREEN: title, flag, USP, prices, contacts -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-l h-in">
+      <div class="top">
+        <div>
+          <h1 data-i="h1">Ваш путь в <em>Испанию</em> начинается здесь</h1>
+        </div>
+        <div class="flagbox" aria-hidden="true"><div class="pole"></div><div class="flag"><div class="flag-in"><img src="img/spain-flag.svg" alt="" width="720" height="480"></div></div></div>
+      </div>
+      <p class="lead" data-i="lead"><b>250+ клиентов</b> уже в Испании. Оплата — после получения документов.</p>
+      <div class="contacts">
+        <a class="btn btn-wa" id="heroWa" href="https://wa.me/380733188052" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#fff"/><path d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z" fill="#1FAF57"/></svg><span data-i="cta">Бесплатная консультация</span></a>
+        <a class="btn btn-tg" href="https://t.me/Joy_Legal" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.5 3.5L2.8 10.7c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.4 4.8 3.5c.7.5 1.6.1 1.8-.7l3-15.4c.2-1-.8-1.9-1.9-1.6z"/></svg>Telegram</a>
+        <a class="btn btn-ig" href="https://instagram.com/joylegal_eu" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram</a>
+      </div>
+      <div class="reply"><i class="live"></i><span data-i="reply">Отвечаем в течение часа</span></div>
+    </div>
+    <div class="hero-r">
+      <div class="bigflag" aria-label="Флаг Испании"><div class="pole"></div><div class="flag"><div class="flag-in"><img src="img/spain-flag.svg" alt="Флаг Испании" width="720" height="480"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CLIENTS -->
+<section class="clients" id="clients">
+  <div class="wrap rv"><h2 data-i="clients_h">Они уже получили ВНЖ</h2></div>
+  <div class="rail" id="photos" aria-label="Фото клиентов" tabindex="0"></div>
+  <div class="railbar"><div class="dots" id="pdots" aria-hidden="true"></div><div class="arrows"><button data-rail="photos" data-dir="-1" aria-label="Назад">←</button><button data-rail="photos" data-dir="1" aria-label="Вперёд">→</button></div></div>
+</section>
+
+<!-- 3. LEAD FORM -->
+<section class="formsec">
+  <div class="wrap formgrid">
+    <div class="rv"><h2 data-i="form_h">Оставить заявку</h2><p class="sub" data-i="reply">Ответим в течение часа</p></div>
+    <form class="form rv" id="form">
+      <label class="field"><span data-i="f_name">Имя</span><input name="name" autocomplete="name" required></label>
+      <div class="field"><label for="fp" data-i="f_phone">Телефон</label><div class="phone"><div class="cc" id="cc"><input type="hidden" name="code" id="ccVal" value="+34"><input type="hidden" name="country" id="ccIso" value="es"><button type="button" class="cc-btn" id="ccBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Country code"><img id="ccFlag" src="img/flags/es.svg" alt="" width="24" height="18"><span id="ccCode">+34</span><svg width="10" height="7" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button></div><input id="fp" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div><div class="cc-pop" id="ccPop"><input type="search" class="cc-search" id="ccSearch" autocomplete="off" aria-label="Search"><ul class="cc-list" id="ccList" role="listbox" tabindex="-1"></ul></div></div>
+      <label class="field full"><span data-i="f_service">Какая услуга интересует?</span><select name="service" id="svcSel"><option value="ВНЖ Испании" data-i="o_res">ВНЖ Испании</option><option value="Digital Nomad Visa" data-i="o_dn">Digital Nomad Visa</option><option value="Шенгенская виза" data-i="o_sch">Шенгенская виза</option><option value="Визы других стран" data-i="o_oth">Визы других стран</option><option value="Гражданство" data-i="o_cit">Гражданство</option><option value="Паспорта и справки" data-i="o_pas">Паспорта и справки</option><option value="Финансовые решения" data-i="o_fin">Финансовые решения</option><option value="Другое" data-i="o_other">Другое</option></select></label>
+      <button class="btn btn-gold full" type="submit" data-i="f_submit">Отправить заявку в WhatsApp →</button>
+    </form>
+  </div>
+</section>
+
+<!-- 4. SERVICES + PRICES -->
+<section id="prices">
+  <div class="wrap">
+    <div class="rv"><h2 data-i="nav_prices">Цены</h2></div>
+    <div class="prices">
+      <article class="price light rv">
+        <div class="ptop"><h3 data-i="p_basic">«Базовый»</h3><span class="amt" data-i="amt1">от €900</span></div>
+        <ul><li data-i="b1">Проверка документов</li><li data-i="b2">Сопровождение подачи</li><li data-i="b3">Запись на отпечатки</li></ul>
+      </article>
+      <article class="price dark rv">
+        <div class="ptop"><h3 data-i="p_all">«Всё включено»</h3><span class="amt" data-i="amt2">от €3 000</span></div>
+        <ul><li data-i="a1">Переводы и госпошлины</li><li data-i="a2">Подача и карточка TIE</li><li data-i="a3">Личный менеджер до результата</li></ul>
+      </article>
+    </div>
+    <p class="guar"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" aria-hidden="true" style="flex:none"><path d="M4 11.5l4.5 4.5L18 6" stroke="#B5874A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="guar">Вернём деньги за услуги при отказе · цена зависит от вашей ситуации</span></p>
+    <ul class="svc rv" style="margin-top:22px"><li data-i="s_res">ВНЖ Испании</li><li>Digital Nomad</li><li data-i="s_sch">Шенген</li><li data-i="s_cit">Гражданство</li><li>Golden Visa</li><li data-i="s_apo">Апостиль и переводы</li><li>NIE / TIE</li></ul>
+  </div>
+</section>
+
+<!-- 5. REVIEWS -->
+<section id="reviews" style="background:var(--blush)">
+  <div class="wrap rv"><h2 data-i="reviews_h">Отзывы</h2></div>
+  <div class="rail" id="revs" aria-label="Отзывы клиентов" tabindex="0"></div>
+  <div class="railbar"><div class="dots" id="rdots" aria-hidden="true"></div><div class="arrows"><button data-rail="revs" data-dir="-1" aria-label="Назад">←</button><button data-rail="revs" data-dir="1" aria-label="Вперёд">→</button></div></div>
+</section>
+
+</main>
+
+<div class="stripe" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo"><img src="img/logo.png" alt="">JOY LEGAL</a>
+    <div class="fc"><a href="https://wa.me/380733188052" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/Joy_Legal" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/joylegal_eu" target="_blank" rel="noopener">Instagram</a></div>
+    <p style="margin:14px 0 0">© 2026 JOY LEGAL · <span data-i="foot">ВНЖ Испании · Визы · Иммиграция</span></p>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn btn-gold" href="#form" data-i="cta">Бесплатная консультация</a>
+  <a class="ico tg" href="https://t.me/Joy_Legal" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.5 3.5L2.8 10.7c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.4 4.8 3.5c.7.5 1.6.1 1.8-.7l3-15.4c.2-1-.8-1.9-1.9-1.6z"/></svg></a>
+  <a class="ico wa" href="https://wa.me/380733188052" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#fff"/><path d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z" fill="#1FAF57"/></svg></a>
+</div>
+
+<script>
+{
+const WA='380733188052';
+/* Фото клиентов. Отзыв под фото: впишите текст в quote, имя в name. */
+const CLIENTS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(n=>({img:`client-${String(n).padStart(2,'0')}.jpg`,quote:'',name:''}));
+const L={
+ru:{cc_search:'Поиск страны',ok_h:'Заявка отправлена!',ok_p:'Мы свяжемся с вами в течение часа.',ok_wa:'Или напишите нам в WhatsApp',sending:'Отправляем…',name:'Русский',nav_clients:'Клиенты',nav_prices:'Цены',nav_reviews:'Отзывы',cta:'Бесплатная консультация',m_clients:'Наши клиенты',m_form:'Оставить заявку',
+ h1:'Ваш путь в <em>Испанию</em> начинается здесь',lead:'<b>250+ клиентов</b> уже в Испании. Оплата — после получения документов.',reply:'Отвечаем в течение часа',
+ clients_h:'Они уже получили ВНЖ',chip:'ВНЖ получен',form_h:'Оставить заявку',f_name:'Имя',f_phone:'Телефон',f_service:'Какая услуга интересует?',f_submit:'Отправить заявку в WhatsApp →',
+ o_res:'ВНЖ Испании',o_dn:'Digital Nomad Visa',o_sch:'Шенгенская виза',o_oth:'Визы других стран',o_cit:'Гражданство',o_pas:'Паспорта и справки',o_fin:'Финансовые решения',o_other:'Другое',
+ p_basic:'«Базовый»',p_all:'«Всё включено»',amt1:'от €900',amt2:'от €3 000',b1:'Проверка документов',b2:'Сопровождение подачи',b3:'Запись на отпечатки',a1:'Переводы и госпошлины',a2:'Подача и карточка TIE',a3:'Личный менеджер до результата',
+ guar:'Вернём деньги за услуги при отказе · цена зависит от вашей ситуации',s_res:'ВНЖ Испании',s_sch:'Шенген',s_cit:'Гражданство',s_apo:'Апостиль и переводы',
+ reviews_h:'Отзывы',foot:'ВНЖ Испании · Визы · Иммиграция',hint:'Можно выбрать язык',wa:'Здравствуйте! Хочу бесплатную консультацию',
+ sent:'Заявка готова. Если WhatsApp не открылся, <a href="{u}" target="_blank" rel="noopener">нажмите здесь, чтобы отправить</a>.',
+ rv:[['Получила ВНЖ за 18 дней. Команда JOY LEGAL провела через весь процесс без единой ошибки.','Россия · ВНЖ Испании'],['Думал, легализация — годы. С JOY LEGAL меньше месяца.','Узбекистан · Легализация'],['Апостиль, перевод, нотариальное заверение — за три дня. Очень внимательный подход.','Таджикистан · Паспорта и справки'],['Digital Nomad Visa оформили быстро. Отвечают даже в выходные.','Турция · Digital Nomad Visa'],['Вся семья переехала. Взяли на себя всё — от документов до жилья.','Украина · Переезд в Европу'],['Отказывали дважды в других местах. JOY LEGAL одобрили с первого раза.','Россия · Шенгенская виза']]},
+en:{cc_search:'Search country',ok_h:'Request sent!',ok_p:'We will contact you within an hour.',ok_wa:'Or message us on WhatsApp',sending:'Sending…',name:'English',nav_clients:'Clients',nav_prices:'Prices',nav_reviews:'Reviews',cta:'Free consultation',m_clients:'Our clients',m_form:'Leave a request',
+ h1:'Your path to <em>Spain</em> starts here',lead:'<b>250+ clients</b> already in Spain. You pay only after you receive your documents.',reply:'We reply within an hour',
+ clients_h:'They already have Spanish residence',chip:'Permit received',form_h:'Leave a request',f_name:'Name',f_phone:'Phone',f_service:'Which service do you need?',f_submit:'Send request via WhatsApp →',
+ o_res:'Spanish residence permit',o_dn:'Digital Nomad Visa',o_sch:'Schengen visa',o_oth:'Visas to other countries',o_cit:'Citizenship',o_pas:'Passports and certificates',o_fin:'Financial services',o_other:'Other',
+ p_basic:'“Basic”',p_all:'“All inclusive”',amt1:'from €900',amt2:'from €3,000',b1:'Document review',b2:'Support with your application',b3:'Fingerprint appointment',a1:'Translations and state fees',a2:'Application and TIE card',a3:'Personal manager until the result',
+ guar:'Fee refunded if your application is refused · price depends on your case',s_res:'Spanish residence',s_sch:'Schengen',s_cit:'Citizenship',s_apo:'Apostille and translations',
+ reviews_h:'Reviews',foot:'Spanish residence · Visas · Immigration',hint:'Choose your language',wa:"Hello! I'd like a free consultation",
+ sent:'Your request is ready. If WhatsApp didn’t open, <a href="{u}" target="_blank" rel="noopener">tap here to send it</a>.',
+ rv:[['Got my residence permit in 18 days. The JOY LEGAL team guided me through the whole process without a single mistake.','Russia · Spanish residence'],['I thought legalization would take years. With JOY LEGAL it took less than a month.','Uzbekistan · Legalization'],['Apostille, translation and notarization in three days. A very attentive approach.','Tajikistan · Passports and certificates'],['They handled my Digital Nomad Visa quickly. They reply even at weekends.','Turkey · Digital Nomad Visa'],['My whole family moved. They took care of everything, from documents to housing.','Ukraine · Moving to Europe'],['I was refused twice elsewhere. With JOY LEGAL it was approved the first time.','Russia · Schengen visa']]},
+uz:{cc_search:'Davlatni qidirish',ok_h:'Ariza yuborildi!',ok_p:'Bir soat ichida siz bilan bogʻlanamiz.',ok_wa:'Yoki bizga WhatsApp orqali yozing',sending:'Yuborilmoqda…',name:'Oʻzbekcha',nav_clients:'Mijozlar',nav_prices:'Narxlar',nav_reviews:'Fikrlar',cta:'Bepul konsultatsiya',m_clients:'Mijozlarimiz',m_form:'Ariza qoldirish',
+ h1:'<em>Ispaniyaga</em> yoʻlingiz shu yerdan boshlanadi',lead:'<b>250+ mijozimiz</b> allaqachon Ispaniyada. Toʻlov — hujjatlarni olganingizdan keyin.',reply:'Bir soat ichida javob beramiz',
+ clients_h:'Ular allaqachon yashash ruxsatnomasini olishdi',chip:'Ruxsatnoma olindi',form_h:'Ariza qoldiring',f_name:'Ismingiz',f_phone:'Telefon',f_service:'Qaysi xizmat kerak?',f_submit:'WhatsApp orqali yuborish →',
+ o_res:'Ispaniya yashash ruxsatnomasi',o_dn:'Digital Nomad Visa',o_sch:'Shengen vizasi',o_oth:'Boshqa davlatlar vizalari',o_cit:'Fuqarolik',o_pas:'Pasport va maʼlumotnomalar',o_fin:'Moliyaviy xizmatlar',o_other:'Boshqa',
+ p_basic:'«Asosiy»',p_all:'«Hammasi kiritilgan»',amt1:'€900 dan',amt2:'€3 000 dan',b1:'Hujjatlarni tekshirish',b2:'Ariza topshirishda hamrohlik',b3:'Barmoq izlariga navbat olish',a1:'Tarjimalar va davlat boji',a2:'Ariza va TIE kartasi',a3:'Natijagacha shaxsiy menejer',
+ guar:'Rad etilsa, xizmat haqini qaytaramiz · narx vaziyatingizga bogʻliq',s_res:'Yashash ruxsatnomasi',s_sch:'Shengen',s_cit:'Fuqarolik',s_apo:'Apostil va tarjimalar',
+ reviews_h:'Mijozlar fikri',foot:'Yashash ruxsatnomasi · Vizalar · Immigratsiya',hint:'Tilni tanlashingiz mumkin',wa:'Assalomu alaykum! Bepul konsultatsiya olmoqchiman',
+ sent:'Ariza tayyor. Agar WhatsApp ochilmagan boʻlsa, <a href="{u}" target="_blank" rel="noopener">yuborish uchun shu yerni bosing</a>.',
+ rv:[['Yashash ruxsatnomasini 18 kunda oldim. JOY LEGAL jamoasi butun jarayonda bitta ham xatosiz yoʻl koʻrsatdi.','Rossiya · Yashash ruxsatnomasi'],['Legallashtirish yillab davom etadi deb oʻylagandim. JOY LEGAL bilan bir oydan kamroq vaqt ketdi.','Oʻzbekiston · Legallashtirish'],['Apostil, tarjima va notarial tasdiqlash — uch kunda. Juda eʼtiborli yondashuv.','Tojikiston · Pasport va maʼlumotnomalar'],['Digital Nomad Visa tez rasmiylashtirildi. Dam olish kunlari ham javob berishadi.','Turkiya · Digital Nomad Visa'],['Butun oilamiz koʻchib oʻtdi. Hujjatlardan tortib uy-joygacha hammasini oʻz zimmalariga olishdi.','Ukraina · Yevropaga koʻchish'],['Boshqa joylarda ikki marta rad etishgan. JOY LEGAL bilan birinchi urinishdayoq maʼqullandi.','Rossiya · Shengen vizasi']]},
+tj:{cc_search:'Ҷустуҷӯи кишвар',ok_h:'Дархост фиристода шуд!',ok_p:'Дар давоми як соат бо шумо тамос мегирем.',ok_wa:'Ё ба мо дар WhatsApp нависед',sending:'Фиристода истодааст…',name:'Тоҷикӣ',nav_clients:'Мизоҷон',nav_prices:'Нархҳо',nav_reviews:'Тақризҳо',cta:'Машварати ройгон',m_clients:'Мизоҷони мо',m_form:'Дархост гузоштан',
+ h1:'Роҳи шумо ба <em>Испания</em> аз ин ҷо оғоз мешавад',lead:'<b>250+ мизоҷи мо</b> аллакай дар Испания. Пардохт — пас аз гирифтани ҳуҷҷатҳо.',reply:'Дар давоми як соат ҷавоб медиҳем',
+ clients_h:'Онҳо аллакай иҷозати истиқомат гирифтанд',chip:'Иҷозат гирифта шуд',form_h:'Дархост гузоред',f_name:'Ном',f_phone:'Телефон',f_service:'Кадом хизмат лозим аст?',f_submit:'Ба WhatsApp фиристодан →',
+ o_res:'Иҷозати истиқомати Испания',o_dn:'Digital Nomad Visa',o_sch:'Раводиди Шенген',o_oth:'Раводиди дигар кишварҳо',o_cit:'Шаҳрвандӣ',o_pas:'Шиноснома ва маълумотномаҳо',o_fin:'Хизматҳои молиявӣ',o_other:'Дигар',
+ p_basic:'«Асосӣ»',p_all:'«Ҳама дохил»',amt1:'аз €900',amt2:'аз €3 000',b1:'Санҷиши ҳуҷҷатҳо',b2:'Ҳамроҳӣ ҳангоми супоридани ариза',b3:'Навбат барои изи ангушт',a1:'Тарҷумаҳо ва боҷҳои давлатӣ',a2:'Ариза ва корти TIE',a3:'Менеҷери шахсӣ то натиҷа',
+ guar:'Дар сурати рад пули хизматро бармегардонем · нарх аз вазъияти шумо вобаста аст',s_res:'Иҷозати истиқомат',s_sch:'Шенген',s_cit:'Шаҳрвандӣ',s_apo:'Апостил ва тарҷумаҳо',
+ reviews_h:'Тақризҳо',foot:'Иҷозати истиқомат · Раводидҳо · Муҳоҷират',hint:'Забонро интихоб кунед',wa:'Ассалому алайкум! Машварати ройгон мехоҳам',
+ sent:'Дархост омода аст. Агар WhatsApp кушода нашуд, <a href="{u}" target="_blank" rel="noopener">барои фиристодан ин ҷоро пахш кунед</a>.',
+ rv:[['Иҷозати истиқоматро дар 18 рӯз гирифтам. Дастаи JOY LEGAL маро дар тамоми раванд бе ягон хато роҳнамоӣ кард.','Русия · Иҷозати истиқомат'],['Фикр мекардам, ки қонунигардонӣ солҳо тӯл мекашад. Бо JOY LEGAL камтар аз як моҳ шуд.','Ӯзбекистон · Қонунигардонӣ'],['Апостил, тарҷума ва тасдиқи нотариалӣ — дар се рӯз. Муносибати хеле бодиққат.','Тоҷикистон · Шиноснома ва маълумотномаҳо'],['Digital Nomad Visa-ро зуд ба расмият дароварданд. Ҳатто дар рӯзҳои истироҳат ҷавоб медиҳанд.','Туркия · Digital Nomad Visa'],['Тамоми оила кӯчид. Ҳама чизро ба уҳда гирифтанд — аз ҳуҷҷатҳо то манзил.','Украина · Кӯчидан ба Аврупо'],['Дар ҷойҳои дигар ду бор рад карданд. Бо JOY LEGAL аз бори аввал тасдиқ шуд.','Русия · Раводиди Шенген']]}
+};
+const CODES={ru:'RU',en:'EN',uz:'UZ',tj:'TJ'};
+const NAMES=['Анна М.','Бобур Т.','Шахло Р.','Мехмет А.','Олег С.','Светлана К.'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang='ru';
+
+$('photos').innerHTML=CLIENTS.map(c=>`<figure class="ph"><div class="pi"><img src="img/${c.img}" alt="JOY LEGAL" loading="lazy"><span class="chip"><i class="mf"></i><span class="chipT">ВНЖ получен</span></span></div>${c.quote||c.name?`<figcaption>${c.quote?`<q>${esc(c.quote)}</q>`:''}${c.name?`<span>${esc(c.name)}</span>`:''}</figcaption>`:''}</figure>`).join('');
+$('revs').innerHTML=NAMES.map((n,i)=>`<figure class="qcard"><div class="stars" aria-label="5/5">★★★★★</div><blockquote class="rvT"></blockquote><figcaption class="who"><span class="av" aria-hidden="true">${esc(n[0])}</span><span><b>${esc(n)}</b><small class="rvC"></small></span></figcaption></figure>`).join('');
+
+/* language switcher */
+const langEl=$('lang'),langBtn=$('langBtn'),langList=$('langList'),langs2=$('langs2');
+langList.innerHTML=Object.keys(L).map(k=>`<li><button role="menuitemradio" data-l="${k}">${L[k].name}<small>${CODES[k]}</small></button></li>`).join('');
+langs2.innerHTML=Object.keys(L).map(k=>`<button data-l="${k}">${CODES[k]}</button>`).join('');
+function applyLang(k){
+  lang=k;const d=L[k];document.documentElement.lang=k==='tj'?'tg':k;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=d[el.dataset.i];if(v!==undefined)el.innerHTML=v});
+  document.querySelectorAll('.chipT').forEach(el=>el.textContent=d.chip);
+  document.querySelectorAll('#revs .qcard').forEach((q,i)=>{q.querySelector('.rvT').textContent='«'+d.rv[i][0]+'»';q.querySelector('.rvC').textContent=d.rv[i][1]});
+  $('heroWa').href=`https://wa.me/${WA}?text=${encodeURIComponent(d.wa)}`;
+  $('langCur').textContent=CODES[k];
+  langList.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===k));
+  langs2.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===k));
+  try{localStorage.setItem('jl_lang',k)}catch(_){}
+}
+const openLang=o=>{langEl.classList.toggle('open',o);langBtn.setAttribute('aria-expanded',o)};
+langBtn.addEventListener('click',e=>{e.stopPropagation();langEl.querySelector('.lang-hint')?.remove();openLang(!langEl.classList.contains('open'))});
+langList.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){applyLang(b.dataset.l);openLang(false)}});
+langs2.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)applyLang(b.dataset.l)});
+document.addEventListener('click',e=>{if(!langEl.contains(e.target))openLang(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openLang(false)});
+let saved=null;try{saved=localStorage.getItem('jl_lang')}catch(_){}
+const nav=(navigator.language||'ru').toLowerCase();
+const auto=nav.startsWith('uz')?'uz':nav.startsWith('tg')?'tj':nav.startsWith('ru')||nav.startsWith('uk')?'ru':nav.startsWith('en')?'en':'ru';
+applyLang(L[saved]?saved:auto);
+/* gentle one-time hint so visitors notice the switcher */
+if(!saved){setTimeout(()=>{const h=document.createElement('div');h.className='lang-hint';h.setAttribute('aria-hidden','true');h.textContent=L[lang].hint+' · RU · EN · UZ · TJ';langEl.appendChild(h);setTimeout(()=>h.remove(),4600)},1400)}
+
+function setupRail(id,dotsId,ms){
+  const rail=$(id),dots=$(dotsId),items=[...rail.children];
+  dots.innerHTML=items.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  const ds=[...dots.children];
+  const idx=()=>{const L=rail.scrollLeft;let best=0,d=1e9;items.forEach((el,i)=>{const v=Math.abs(el.offsetLeft-items[0].offsetLeft-L);if(v<d){d=v;best=i}});return best};
+  const atEnd=()=>rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;
+  const go=i=>{if(i>=items.length)i=0;if(i<0)i=items.length-1;rail.scrollTo({left:items[i].offsetLeft-items[0].offsetLeft,behavior:reduce?'auto':'smooth'})};
+  let t;rail.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const k=atEnd()?items.length-1:idx();ds.forEach((d,j)=>d.classList.toggle('on',j===k))},60)},{passive:true});
+  let pausedUntil=0;const pause=()=>{pausedUntil=Date.now()+7000};
+  ['pointerdown','touchstart','wheel','focusin'].forEach(e=>rail.addEventListener(e,pause,{passive:true}));
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pause();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();pause();go(idx()-1)}});
+  document.querySelectorAll(`[data-rail="${id}"]`).forEach(b=>b.addEventListener('click',()=>{pause();go(atEnd()&&+b.dataset.dir>0?0:idx()+ +b.dataset.dir)}));
+  if(!reduce){let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(rail);setInterval(()=>{if(vis&&Date.now()>pausedUntil)go(atEnd()?0:idx()+1)},ms)}
+}
+setupRail('photos','pdots',2600);
+setupRail('revs','rdots',4500);
+
+
+/* country code picker */
+const CC=[['es',34],['uz',998],['tj',992],['ru',7],['ua',380],['pl',48],['kz',7],['kg',996],['tr',90],null,['ge',995],['am',374],['az',994],['by',375],['md',373],['tm',993],['de',49],['pt',351],['it',39],['fr',33],['gb',44],['cz',420],['lv',371],['lt',370],['ae',971],['il',972],['us',1]];
+const cc=$('cc'),ccBtn=$('ccBtn'),ccList=$('ccList'),ccSearch=$('ccSearch');let ccPicked=false,ccAct=-1;
+const regionName=(iso)=>{try{return new Intl.DisplayNames([lang==='tj'?'tg':lang,'ru'],{type:'region'}).of(iso.toUpperCase())}catch(_){return iso.toUpperCase()}};
+function ccRender(q=''){
+  q=q.trim().toLowerCase().replace(/^\+/,'');const cur=$('ccIso').value;
+  const rows=CC.filter(c=>!q||(c&&(regionName(c[0]).toLowerCase().includes(q)||String(c[1]).startsWith(q)||c[0]===q)));
+  ccList.innerHTML=rows.filter((c,i)=>c||(!q&&i)).map(c=>c?`<li role="option" data-iso="${c[0]}" data-code="+${c[1]}" aria-selected="${c[0]===cur}"><img src="img/flags/${c[0]}.svg" alt="" loading="lazy" width="24" height="18"><span>${esc(regionName(c[0]))}</span><b>+${c[1]}</b></li>`:'<li class="sep" role="presentation"></li>').join('');
+  ccAct=-1;
+}
+function ccSet(iso,code,user){$('ccIso').value=iso;$('ccVal').value=code;$('ccCode').textContent=code;$('ccFlag').src=`img/flags/${iso}.svg`;if(user)ccPicked=true}
+const ccOpen=o=>{cc.classList.toggle('open',o);$('ccPop').classList.toggle('open',o);ccBtn.setAttribute('aria-expanded',o);if(o){ccSearch.placeholder=L[lang].cc_search;ccSearch.value='';ccRender();setTimeout(()=>ccSearch.focus({preventScroll:true}),50)}};
+ccBtn.addEventListener('click',e=>{e.stopPropagation();ccOpen(!cc.classList.contains('open'))});
+ccSearch.addEventListener('input',()=>ccRender(ccSearch.value));
+ccList.addEventListener('click',e=>{const li=e.target.closest('li[data-iso]');if(!li)return;ccSet(li.dataset.iso,li.dataset.code,true);ccOpen(false);$('fp').focus()});
+ccSearch.addEventListener('keydown',e=>{const items=[...ccList.querySelectorAll('li[data-iso]')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ccAct=Math.max(0,Math.min(items.length-1,ccAct+(e.key==='ArrowDown'?1:-1)));items.forEach((li,i)=>li.classList.toggle('act',i===ccAct));items[ccAct]?.scrollIntoView({block:'nearest'})}if(e.key==='Enter'){e.preventDefault();const li=items[Math.max(0,ccAct)];if(li){ccSet(li.dataset.iso,li.dataset.code,true);ccOpen(false);$('fp').focus()}}if(e.key==='Escape'){ccOpen(false);ccBtn.focus()}});
+document.addEventListener('click',e=>{if(!cc.contains(e.target)&&!$('ccPop').contains(e.target))ccOpen(false)});
+/* default code follows the site language until the visitor picks one */
+const ccByLang={uz:['uz','+998'],tj:['tj','+992']};
+const _apply=applyLang;applyLang=function(k){_apply(k);if(!ccPicked){const d=ccByLang[k]||['es','+34'];ccSet(d[0],d[1],false)}};
+applyLang(lang);
+
+/* lead form: send to Telegram bot via /api/lead; if that is not available, fall back to WhatsApp */
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const form=e.target,f=new FormData(form),btn=form.querySelector('button[type=submit]');
+  const svc=L.ru[$('svcSel').selectedOptions[0].dataset.i];
+  const lead={name:String(f.get('name')||'').trim(),phone:`${f.get('code')} ${String(f.get('phone')||'').trim()}`,country:f.get('country'),service:svc,lang:CODES[lang]};
+  const label=btn.innerHTML;btn.disabled=true;btn.textContent=L[lang].sending;
+  let sentOk=false;
+  try{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),8000);const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:ac.signal});clearTimeout(t);sentOk=r.ok}catch(_){sentOk=false}
+  btn.disabled=false;btn.innerHTML=label;
+  const msg=`${L[lang].wa}\n— Заявка с сайта JOY LEGAL —\nИмя: ${lead.name}\nТелефон: ${lead.phone}\nУслуга: ${svc}\nЯзык: ${lead.lang}`;
+  const url=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  if(sentOk){
+    const d=document.createElement('div');d.className='done full';d.setAttribute('role','status');
+    d.innerHTML=`<div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="#1d7a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>${L[lang].ok_h}</b><p>${L[lang].ok_p}</p><a href="https://wa.me/${WA}" target="_blank" rel="noopener">${L[lang].ok_wa}</a>`;
+    form.replaceChildren(d);return;
+  }
+  try{window.open(url,'_blank','noopener')}catch(_){}
+  let ok=form.querySelector('.sent');if(!ok){ok=document.createElement('div');ok.className='sent full';ok.setAttribute('role','status');form.appendChild(ok)}
+  ok.innerHTML=L[lang].sent.replace('{u}',url);
+});
+
+const drawer=$('drawer'),burger=$('burger');
+const setMenu=o=>{drawer.classList.toggle('open',o);drawer.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+burger.onclick=()=>setMenu(true);$('close').onclick=()=>setMenu(false);
+drawer.addEventListener('click',e=>{if(e.target===drawer||e.target.closest('a'))setMenu(false)});
+
+/* bottom bar appears once the hero contact buttons scroll away */
+const bar=$('bar');new IntersectionObserver(es=>bar.classList.toggle('show',!es[0].isIntersecting)).observe(document.querySelector('.contacts'));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
